@@ -1,0 +1,97 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GhostRecon v3.0 — Configuration
+# dderosa | github.com/SilentGhostline/ghostrecon
+# ─────────────────────────────────────────────────────────────────────────────
+
+framework:
+  name: "GhostRecon"
+  version: "3.0.0"
+  author: "dderosa"
+  htb_nick: "SilentGhostline"
+  github: "https://github.com/SilentGhostline/ghostrecon"
+
+# ─── Output ──────────────────────────────────────────────────────────────────
+output:
+  base_dir: "."          # directory dove creare le sessioni
+  report_formats: ["txt", "md", "html"]
+  auto_etc_hosts: false  # aggiorna /etc/hosts automaticamente (richiede root)
+
+# ─── Severità alert ──────────────────────────────────────────────────────────
+alerts:
+  cvss_critical: 9.0
+  cvss_high: 7.0
+  cvss_medium: 4.0
+  blink_on_critical: true   # banner lampeggiante per CVSS >= 9
+
+# ─── Job Manager ─────────────────────────────────────────────────────────────
+jobs:
+  max_workers: 4
+  default_timeout: 1800   # 30 minuti
+  log_to_file: true
+
+# ─── Wordlists ───────────────────────────────────────────────────────────────
+wordlists:
+  common:
+    - /usr/share/wordlists/dirb/common.txt
+    - /usr/share/seclists/Discovery/Web-Content/common.txt
+  medium:
+    - /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+    - /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt
+  large:
+    - /usr/share/wordlists/dirbuster/directory-list-2.3-big.txt
+  vhost:
+    - /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+    - /usr/share/seclists/Discovery/DNS/bitquark-subdomains-top100000.txt
+  users:
+    - /usr/share/seclists/Usernames/Names/names.txt
+    - /usr/share/wordlists/metasploit/unix_users.txt
+  passwords:
+    - /usr/share/wordlists/rockyou.txt
+    - /usr/share/seclists/Passwords/Common-Credentials/10-million-password-list-top-1000.txt
+
+# ─── Tool paths (override se non in PATH) ───────────────────────────────────
+tools:
+  nmap: nmap
+  gobuster: gobuster
+  ffuf: ffuf
+  feroxbuster: feroxbuster
+  nikto: nikto
+  nuclei: nuclei
+  subfinder: subfinder
+  amass: amass
+  theHarvester: theHarvester
+  shodan: shodan
+  bloodhound-python: bloodhound-python
+  crackmapexec: crackmapexec
+  impacket_secretsdump: impacket-secretsdump
+  impacket_psexec: impacket-psexec
+  evil-winrm: evil-winrm
+  kerbrute: kerbrute
+  hashcat: hashcat
+  john: john
+  hydra: hydra
+  sqlmap: sqlmap
+  wpscan: wpscan
+  aws: aws
+  az: az
+  gcloud: gcloud
+
+# ─── AI stub ─────────────────────────────────────────────────────────────────
+ai:
+  enabled: false
+  provider: "ollama"
+  endpoint: "http://localhost:11434/api/generate"
+  model: "llama3"
+  timeout: 60
+
+# ─── Scope presets ───────────────────────────────────────────────────────────
+scope:
+  black:
+    auto_start: ["nmap_fast", "dns_reverse", "web_detect"]
+    aggressive: true
+  gray:
+    auto_start: ["nmap_fast", "smb_enum", "ldap_base"]
+    aggressive: false
+  white:
+    auto_start: ["nmap_full", "ldap_full", "bloodhound"]
+    aggressive: false
